@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neurologie Mastery Lab – Sokratischer Fall-Trainer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- SIDEBAR: ORDNER & FALL-NAVIGATOR -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">NML</div>
+        <div>
+          <h1>Neuro Mastery Lab</h1>
+          <p class="muted">Bloom L1–L6 · Sokratisch</p>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-header">
+          <span>Vorlesungs-Ordner</span>
+          <button id="btn-import-folder" class="btn-icon" title="Ordner-JSON importieren">+ JSON</button>
+        </div>
+        <div id="folder-list" class="folder-list"></div>
+        <input type="file" id="import-file-input" accept=".json" hidden />
+      </div>
+
+      <div class="sidebar-section grow">
+        <div class="section-header">
+          <span>Fälle im Ordner</span>
+          <span id="case-counter" class="pill">0/0</span>
+        </div>
+        <div id="case-list" class="case-list"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button id="btn-export-folder" class="btn btn-secondary btn-sm">Ordner exportieren</button>
+        <button id="btn-settings" class="btn btn-ghost btn-sm">⚙ KI-Professor & Datum</button>
+      </div>
+    </aside>
+
+    <!-- HAUPTBEREICH -->
+    <main class="main-area">
+      <!-- DASHBOARD HEADER -->
+      <header class="topbar">
+        <div class="topbar-title">
+          <span id="active-folder-code" class="code-tag">NEURO</span>
+          <div>
+            <h2 id="active-folder-title">Lade Ordner...</h2>
+            <p id="active-folder-subtitle" class="muted"></p>
+          </div>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-card">
+            <span class="kpi-label">Prüfung</span>
+            <strong id="kpi-countdown">–</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">KU-Mastery</span>
+            <strong id="kpi-ku-progress">0 %</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Gates gelöst</span>
+            <strong id="kpi-gate-progress">0/0</strong>
+          </div>
+          <div class="kpi-card kpi-warn">
+            <span class="kpi-label">Quarantäne</span>
+            <strong id="kpi-quarantine">0</strong>
+          </div>
+        </div>
+      </header>
+
+      <!-- HAUPT-TABS -->
+      <nav class="main-tabs">
+        <button class="tab-btn active" data-tab="case-trainer">1. Fall-Lernpfad (4 Phasen)</button>
+        <button class="tab-btn" data-tab="retention">2. Retention & Trainings-Engines</button>
+        <button class="tab-btn" data-tab="quarantine">3. Schwachstellen-Quarantäne</button>
+        <button class="tab-btn" data-tab="audit">4. 100%-Inventar & Audit</button>
+      </nav>
+
+      <!-- TAB 1: FALL-LERNPFAD -->
+      <section id="tab-case-trainer" class="tab-panel active">
+        <div class="case-header-card">
+          <div>
+            <div class="case-meta-row">
+              <span id="case-badge" class="badge">Fall</span>
+              <span id="case-bloom" class="badge badge-accent">Bloom</span>
+              <span id="case-time" class="badge badge-muted">~25 Min</span>
+            </div>
+            <h3 id="case-title">Falltitel</h3>
+            <p id="case-source" class="muted small"></p>
+          </div>
+
+          <div class="phase-stepper" id="phase-stepper">
+            <button class="step-btn active" data-phase="1"><span>1</span> Priming</button>
+            <button class="step-btn" data-phase="2"><span>2</span> Befund & Skizze</button>
+            <button class="step-btn" data-phase="3"><span>3</span> Sokratisches Gate</button>
+            <button class="step-btn" data-phase="4"><span>4</span> Konsolidierung</button>
+          </div>
+        </div>
+
+        <div id="phase-content" class="phase-content"></div>
+      </section>
+
+      <!-- TAB 2: RETENTION & TRAININGS-ENGINES -->
+      <section id="tab-retention" class="tab-panel">
+        <div class="subtab-bar">
+          <button class="subtab-btn active" data-engine="matrix">Spaced-Repetition-Matrix</button>
+          <button class="subtab-btn" data-engine="contrast">L4-Kontrastrunden</button>
+          <button class="subtab-btn" data-engine="errorhunt">L5/L6-Fehlerjagd</button>
+          <button class="subtab-btn" data-engine="speeddrill">15-Min-Speed-Drill</button>
+        </div>
+        <div id="engine-content"></div>
+      </section>
+
+      <!-- TAB 3: SCHWACHSTELLEN-QUARANTAENE -->
+      <section id="tab-quarantine" class="tab-panel">
+        <div class="panel-header-row">
+          <div>
+            <h3>Schwachstellen-Quarantäne</h3>
+            <p class="muted">Unsichere Wissenseinheiten und typische Prüfungsfallen gezielt eliminieren.</p>
+          </div>
+          <div class="btn-group">
+            <button id="btn-start-retest" class="btn btn-primary">Quarantäne-Re-Test starten</button>
+            <button id="btn-add-quarantine" class="btn btn-secondary">+ Manuell hinzufügen</button>
+          </div>
+        </div>
+        <div id="quarantine-retest-box" class="hidden"></div>
+        <div id="quarantine-list" class="quarantine-list"></div>
+      </section>
+
+      <!-- TAB 4: 100%-INVENTAR & AUDIT -->
+      <section id="tab-audit" class="tab-panel">
+        <div class="filter-bar">
+          <select id="filter-case"></select>
+          <select id="filter-priority">
+            <option value="ALL">Alle Prioritäten</option>
+            <option value="P1">P1 – Kernwissen</option>
+            <option value="P2">P2 – Detail / Red Flag</option>
+            <option value="P3">P3 – Differenzierung</option>
+          </select>
+          <select id="filter-status">
+            <option value="ALL">Alle Ampel-Status</option>
+            <option value="OFFEN">OFFEN</option>
+            <option value="ROT">ROT</option>
+            <option value="GELB">GELB</option>
+            <option value="GRUEN">GRÜN</option>
+          </select>
+          <label class="toggle-label">
+            <input type="checkbox" id="audit-recall-toggle" />
+            <span>Active-Recall-Verdeckung</span>
+          </label>
+        </div>
+        <div id="audit-table-container"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: EINSTELLUNGEN (PRUEFUNGSDATUM & OPTIONALER GEMINI KEY) -->
+  <div id="settings-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Einstellungen</h3>
+        <button id="btn-close-modal" class="btn-icon">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="field-label">
+          Prüfungsdatum (für Live-Countdown)
+          <input type="date" id="input-exam-date" class="input" />
+        </label>
+        <label class="field-label">
+          Optionaler Gemini API-Key (nur lokal im Browser gespeichert für Live-Facharzt-Feedback)
+          <input type="password" id="input-api-key" class="input" placeholder="AIza..." />
+        </label>
+        <p class="muted small">
+          Der API-Key wird ausschliesslich im <code>localStorage</code> deines Browsers gespeichert und niemals in dein GitHub-Repo geschrieben. Die App funktioniert auch komplett ohne Key.
+        </p>
+        <div class="divider"></div>
+        <button id="btn-reset-progress" class="btn btn-danger btn-sm">Lernfortschritt im aktuellen Ordner zurücksetzen</button>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-save-settings" class="btn btn-primary">Speichern</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DATEN & LOGIK -->
+  <script src="data/neuroCases.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
