@@ -1155,4 +1155,337 @@ window.INITIAL_FOLDERS = [
       }
     ]
   }
+  // ============================================================
+      // FALL 34: CHOREA HUNTINGTON (MORBUS HUNTINGTON)
+      // ============================================================
+      {
+        id: "fall-34",
+        caseNumber: "Fall 34",
+        title: "44-Jähriger, leicht aggressiver Patient mit Hyperkinesien und Demenz",
+        diagnosisRevealed: "Chorea Huntington (Morbus Huntington)",
+        bloomRange: "L2–L5",
+        estimatedMin: 20,
+        sourceRef: "Fall 34 (Fragen 34.1–34.4) · Neurodegeneration / Bewegungsstörungen",
+        vignette:
+          "Ein 44-jähriger Ingenieur kommt in Begleitung seines jüngeren Bruders zur Abklärung einer seit 3 Jahren zunehmenden Bewegungsstörung in die Klinik. Laut Bruder treten immer wieder unwillkürlich einschiessende Bewegungen an allen 4 Extremitäten (v. a. Hände und Füsse) sowie «Zuckungen» im Gesicht auf. In den letzten Monaten sei der Patient zunehmend depressiv geworden (Arbeitslosigkeit), seine Ehe sei vor 1 Jahr zerbrochen, zudem fielen zunehmender Alkoholkonsum und «merkwürdiges Verhalten» auf. Der Patient selbst gibt 1–2 Flaschen Bier/Tag an, verneint eine depressive Problematik, bemerkt keine «komischen Bewegungen» (Anosognosie) und reagiert gereizt («man solle ihn in Ruhe lassen»). Befund: verwahrlostes Erscheinungsbild, gereizte Grundstimmung; bei zunehmender Erregung verstärkte distal betonte choreatische Hyperkinesien (Arme, Beine, Gesicht), leicht dysarthrische Sprache, choreatisch gestörtes Gangbild sowie Anzeichen einer leichten Demenz (Konzentrationsstörung, herabgesetzte Auffassungsgabe, inadäquater Affekt).",
+        progressiveFindings: [],
+        primingChecklist: [
+          "Welche klassische Symptomtrias (motorisch, psychiatrisch, kognitiv) verbindet sich hier im mittleren Erwachsenenalter?",
+          "Welche erworbenen und hereditären Differenzialdiagnosen einer Chorea musst du vor der Genetik ausschliessen?",
+          "Welche ethischen und rechtlichen Regeln gelten vor einer prädiktiven bzw. diagnostischen molekulargenetischen Testung?"
+        ],
+        media: null,
+        sketchPrompt:
+          "Zeichne das Basalganglien-Schaltbild (indirekter Weg: Striatum D2 -> GPe -> Nucleus subthalamicus -> GPi/SNr -> Thalamus -> Kortex) und markiere, wie der Verlust der striatalen GABA/Enkephalin-Neurone zur Enthemmung des Thalamus und damit zur Chorea führt.",
+        knowledgeUnits: [
+          {
+            id: "KU-34.1",
+            priority: "P1",
+            bloom: "L2",
+            title: "Klinische Trias der Chorea Huntington (Morbus Huntington)",
+            content:
+              "Manifestation typischerweise im mittleren Erwachsenenalter (<strong>35.–45. Lebensjahr</strong>) mit der klassischen Trias: <strong>1. Motorisch:</strong> distal betonte, unwillkürliche, blitzartig einschiessende <strong>choreatische Hyperkinesien</strong> (zunehmend unter emotionaler Anspannung), Dysarthrie, Gangstörung (im Spätstadium akinetisch-rigide). <strong>2. Psychiatrisch:</strong> Wesensänderung, Reizbarkeit/Aggressivität, Enthemmung, Depression. <strong>3. Kognitiv:</strong> progrediente <strong>subkortikale Demenz</strong> sowie ausgeprägte <strong>Anosognosie</strong> (fehlende Krankheitseinsicht).",
+            redFlag: "Hohes Suizidrisiko bei Chorea Huntington – insbesondere rund um die Diagnosestellung und bei begleitender Depression!"
+          },
+          {
+            id: "KU-34.2",
+            priority: "P1",
+            bloom: "L3",
+            title: "Zusatzdiagnostik & strukturelle Bildgebung",
+            content:
+              "1. <strong>Ausführliche Familienanamnese</strong> (autosomal-dominanter Erbgang; Cave: scheinbar «leere» FA durch frühes Versterben, Suizid, Fehldiagnosen oder Non-Paternität).<br>2. <strong>cMRT:</strong> charakteristische symmetrische <strong>Atrophie des Nucleus caudatus</strong> (verstrichene Taillierung der Vorderhörner der Seitenventrikel = «Balkon-» bzw. Schmetterlingsventrikel) und des Putamens sowie globale Hirnrindenatrophie.<br>3. <strong>Labor & Ausschlussdiagnostik:</strong> Kupfer/Coeruloplasmin (M. Wilson), Akanthozyten/CK (Neuroakanthozytose), TSH, Antiphospholipid-AK, Medikamentenanamnese (Neuroleptika -> tardive Dyskinesie, L-Dopa), Alkohol/Toxine.<br>4. <strong>Neuropsychologische Testung</strong>.",
+            redFlag: "Vor einem Gentest immer behandelbare Differenzialdiagnosen (insb. Morbus Wilson bei jüngerem Alter!) ausschliessen."
+          },
+          {
+            id: "KU-34.3",
+            priority: "P1",
+            bloom: "L4",
+            title: "Molekulargenetische Sicherung & Antizipation",
+            content:
+              "Eindeutiger Nachweis mittels <strong>Molekulargenetik (PCR)</strong>: Nachweis einer pathologischen <strong>CAG-Trinukleotid-Repeat-Expansion</strong> im <strong>Huntingtin-Gen (HTT) auf Chromosom 4p16.3</strong> (<strong>≥ 40 CAG-Repeats</strong> = volle Penetranz; 36–39 Repeats = reduzierte Penetranz; ≤ 26 Repeats = normal). Vererbung <strong>autosomal-dominant (50 % Risiko)</strong> mit Phänomen der <strong>Antizipation</strong> (früherer Erkrankungsbeginn in Folgegenerationen, v. a. bei paterneller Vererbung durch meiotische Repeat-Instabilität).",
+            redFlag: "Zwingende humangenetische Aufklärung und Beratung vor der Blutentnahme (Recht auf Nichtwissen der Angehörigen, inkl. des begleitenden Bruders!)."
+          },
+          {
+            id: "KU-34.4",
+            priority: "P1",
+            bloom: "L5",
+            title: "Therapie: Symptomatisches & multidisziplinäres Konzept",
+            content:
+              "Eine <strong>kausale, krankheitsmodifizierende Therapie existiert bislang nicht</strong> (Prognose infaust, mittlere Krankheitsdauer ca. 15–20 Jahre). Therapie rein <strong>symptomatisch und multidisziplinär</strong>: gegen schwere Chorea <strong>Tiaprid</strong> (atypisches Benzamid/D2-Antagonist, Mittel der 1. Wahl im deutschsprachigen Raum) oder <strong>Tetrabenazin / Deutetrabenazin</strong> (VMAT2-Hemmer; Cave: Depression/Suizidalität!); gegen Depression/Aggressivität <strong>SSRI</strong> oder atypische Neuroleptika; dazu Physiotherapie, Logopädie (Dysphagie!), Ergotherapie und psychosoziale Unterstützung.",
+            redFlag: "Tetrabenazin kann schwere Depressionen und Suizidalität auslösen oder verstärken -> bei depressiven Patienten kontraindiziert bzw. Tiaprid bevorzugen!"
+          }
+        ],
+        gates: [
+          {
+            id: "G-34.1",
+            questionCode: "34.1",
+            bloom: "L2",
+            question: "Nennen Sie die Kernsymptome, die bei diesem Patienten vorliegen, und äussern Sie Ihre Verdachtsdiagnose!",
+            socraticHints: [
+              "Sokratische Frage 1: Ordne die Befunde des 44-Jährigen drei klinischen Domänen zu: (a) Motorik, (b) Psyche/Verhalten und (c) Kognition/Krankheitseinsicht.",
+              "Sokratische Frage 2: Welche erbliche neurodegenerative Erkrankung manifestiert sich klassischerweise um das 40. Lebensjahr genau mit dieser Trias?"
+            ],
+            kuRefs: ["KU-34.1"],
+            rubric: [
+              "Motorische Kernsymptome: choreatische Hyperkinesien (unwillkürlich einschiessend, distal betont, unter Erregung zunehmend), Dysarthrie, choreatische Gangstörung",
+              "Psychiatrische Symptome: Wesensänderung, Reizbarkeit/Aggressivität, Depression, sozialer Rückzug/Alkoholabusus",
+              "Kognitive Symptome: beginnende Demenz (Konzentrations-/Auffassungsstörung) und Anosognosie (fehlende Krankheitseinsicht)",
+              "Verdachtsdiagnose: Chorea Huntington (Morbus Huntington)"
+            ],
+            modelAnswer:
+              "Kernsymptome:\n1. Motorisch: Distal betonte choreatische Hyperkinesien an allen 4 Extremitäten und im Gesicht (zunehmend bei emotionaler Anspannung), Dysarthrie und hyperkinetisch gestörtes Gangbild.\n2. Psychiatrisch: Wesensänderung mit Reizbarkeit/Aggressivität, Depression und sozialem Abbau.\n3. Kognitiv: Beginnende (subkortikale) Demenz mit Konzentrations- und Auffassungsstörungen sowie ausgeprägte Anosognosie (fehlende Krankheitseinsicht).\nVerdachtsdiagnose: Chorea Huntington (Morbus Huntington).",
+            profDeepDive:
+              "Typisch im Gespräch: Patienten versuchen unwillkürliche Bewegungen anfangs unbewusst in sinnvolle Gesten einzubauen («Parakinesien», z. B. durch die Haare streichen)."
+          },
+          {
+            id: "G-34.2",
+            questionCode: "34.2",
+            bloom: "L3",
+            question: "Welche Zusatzdiagnostik erscheint Ihnen sinnvoll – und welche typischen Befunde erwarten Sie?",
+            socraticHints: [
+              "Sokratische Frage 1: Welche bildgebende Veränderung im Bereich der Basalganglien ist im cMRT wegweisend?",
+              "Sokratische Frage 2: Welche Familien- und Labordiagnostik brauchst du zur Absicherung und zum Ausschluss behandelbarer Chorea-Ursachen?"
+            ],
+            kuRefs: ["KU-34.2"],
+            rubric: [
+              "Detaillierte Familienanamnese (autosomal-dominanter Erbgang)",
+              "cMRT: symmetrische Atrophie des Nucleus caudatus (verstrichene Taillierung der Seitenventrikel-Vorderhörner) und kortikale Atrophie",
+              "Labor-Ausschlussdiagnostik (M. Wilson, Schilddrüse, Akanthozyten/CK, Medikamente/Toxine) und Neuropsychologie"
+            ],
+            modelAnswer:
+              "1. Strukturierte Familienanamnese (Bewegungsstörungen, Demenz, psychiatrische Erkrankungen oder frühe Suizide in der Familie).\n2. Kraniales MRT: Nachweis einer charakteristischen symmetrischen Atrophie des Nucleus caudatus (mit konsekutiver Erweiterung/Entrundung der Seitenventrikel-Vorderhörner) sowie einer Striatum- und Hirnrindenatrophie.\n3. Labordiagnostik zum Ausschluss sekundärer/hereditärer DDs: Kupfer/Coeruloplasmin (M. Wilson), TSH, Blutausstrich auf Akanthozyten & CK (Chorea-Akanthozytose), Antiphospholipid-AK, Medikamenten-/Drogenscreening.\n4. Standardisierte neuropsychologische Testung zur Objektivierung der Demenz.",
+            profDeepDive:
+              "Der alkoholbedingte Kleinhirnschaden erklärt keine choreatischen Hyperkinesien – der Alkoholkonsum ist hier eher Folge als Ursache der Wesensänderung."
+          },
+          {
+            id: "G-34.3",
+            questionCode: "34.3",
+            bloom: "L4",
+            question: "Gibt es die Möglichkeit eines eindeutigen Tests zum Nachweis dieser Erkrankung – und was müssen Sie dabei zwingend beachten?",
+            socraticHints: [
+              "Sokratische Frage 1: Welches Gen auf welchem Chromosom ist betroffen, und welcher molekulare Mechanismus (Repeat-Zahl!) beweist die Diagnose?",
+              "Sokratische Frage 2: Warum betrifft dieses Testergebnis unmittelbar auch den begleitenden jüngeren Bruder?"
+            ],
+            kuRefs: ["KU-34.3"],
+            rubric: [
+              "Ja: Molekulargenetischer Nachweis (PCR) einer CAG-Trinukleotid-Repeat-Expansion im Huntingtin-Gen (HTT) auf Chromosom 4p16.3",
+              "Cut-off genannt: ≥ 40 CAG-Repeats beweisend (36–39 reduzierte Penetranz)",
+              "Humangenetische Aufklärung/Beratung vorab + 50 % Vererbungsrisiko (autosomal-dominant) und Antizipation erwähnt"
+            ],
+            modelAnswer:
+              "Ja. Ein eindeutiger Nachweis gelingt durch eine molekulargenetische Untersuchung (PCR) aus EDTA-Blut mit Bestimmung der CAG-Trinukleotid-Repeats im Huntingtin-Gen (HTT) auf Chromosom 4p16.3. Eine Expansion auf ≥ 40 CAG-Repeats beweist die Erkrankung (36–39 Repeats: reduzierte Penetranz; ≤ 26: Normalbefund).\nZwingend zu beachten: Vorherige umfassende humangenetische Aufklärung und Beratung! Da ein autosomal-dominanter Erbgang (50 % Risiko für Geschwister und Kinder) mit Antizipation vorliegt, berührt der Befund unmittelbar auch das «Recht auf Nichtwissen» des begleitenden Bruders.",
+            profDeepDive:
+              "Je länger die CAG-Repeat-Kette, desto früher beginnt in der Regel die Erkrankung (inverse Korrelation zwischen Repeat-Länge und Erkrankungsalter)."
+          },
+          {
+            id: "G-34.4",
+            questionCode: "34.4",
+            bloom: "L5",
+            question: "Gibt es eine kausale Therapie – und wie behandeln Sie den Patienten stattdessen konkret?",
+            socraticHints: [
+              "Sokratische Frage 1: Kannst du die Neurodegeneration im Striatum aktuell aufhalten?",
+              "Sokratische Frage 2: Welche Wirkstoffklasse dämpft die Hyperkinesien (und warum ist Tetrabenazin bei diesem Patienten heikel?), und welche begleitenden Massnahmen sind entscheidend?"
+            ],
+            kuRefs: ["KU-34.4"],
+            rubric: [
+              "Nein, keine kausale/kurative Therapie verfügbar – rein symptomatische und multidisziplinäre Behandlung",
+              "Antihyperkinetische Medikation: Tiaprid (D2-Antagonist, 1. Wahl) oder VMAT2-Hemmer (Tetrabenazin – Cave Depression/Suizidalität!)",
+              "Behandlung der psychiatrischen Begleitsymptome (z. B. SSRI) + Logopädie (Dysphagie!), Physiotherapie, Ergotherapie, psychosoziale Betreuung"
+            ],
+            modelAnswer:
+              "Nein, eine kausale oder krankheitsmodifizierende Therapie gibt es derzeit nicht; die Behandlung erfolgt rein symptomatisch und multidisziplinär:\n1. Medikamentös gegen die Chorea: Dopamin-D2-Rezeptorantagonisten wie Tiaprid (Mittel der 1. Wahl, wirkt zusätzlich günstig auf Unruhe/Aggressivität) oder VMAT2-Hemmer (Tetrabenazin/Deutetrabenazin – hier jedoch Vorsicht wegen vorbestehender Depression und Suizidrisiko!).\n2. Medikamentös gegen Depression/Reizbarkeit: SSRI (z. B. Sertralin, Citalopram).\n3. Nicht-medikamentös: Regelmässige Physiotherapie, Ergotherapie, Logopädie (frühzeitiges Dysphagie-Management gegen Aspirationspneumonie!) sowie sozialmedizinische/psychosoziale Unterstützung.",
+            profDeepDive:
+              "Die häufigste Todesursache bei Chorea Huntington ist die Aspirationspneumonie infolge der choreatischen Schluckstörung, gefolgt von Suizid."
+          }
+        ]
+      },
+
+      // ============================================================
+      // FALL 35: SINUS- UND HIRNVENENTHROMBOSE IN DER SCHWANGERSCHAFT
+      // ============================================================
+      {
+        id: "fall-35",
+        caseNumber: "Fall 35",
+        title: "29-Jährige in der 37. SSW mit Kopfschmerzen, Krampfanfall und Somnolenz",
+        diagnosisRevealed: "Sinus- und Hirnvenenthrombose (SVT) mit links-parietaler Stauungsblutung",
+        bloomRange: "L2–L6",
+        estimatedMin: 25,
+        sourceRef: "Fall 35 (Fragen 35.1–35.5) · Abb. 35.1 Nativ-CCT",
+        vignette:
+          "Eine bislang gesunde 29-jährige Schwangere (37. SSW, Gravida I, Para 0) klagt seit 4 Tagen über zunehmende, drückende Kopfschmerzen. In der gynäkologischen Praxis kommt es zu einem fokalen Krampfanfall mit plötzlichen Zuckungen in der rechten Gesichtshälfte und am rechten Arm über ca. 30 Sekunden. Einweisung in die Notaufnahme mit Verdacht auf Eklampsie. Aufnahmebefund: Somnolenz, übrige körperliche Untersuchung unauffällig, keine Vorerkrankungen, keine familiäre Epilepsie.",
+        progressiveFindings: [
+          {
+            id: "f35-eklampsie",
+            title: "Schritt 1: Ergebnisse der Eklampsie-Abklärung einblenden",
+            content:
+              "Alle Untersuchungen zur Bestätigung einer Eklampsie sind negativ: Blutdruck wiederholt normoton, keine Proteinurie im Urinstatus/24-h-Sammelurin, Transaminasen (GOT/GPT), Thrombozyten, LDH, Haptoglobin und Nierenretentionswerte unauffällig."
+          }
+        ],
+        primingChecklist: [
+          "Mit welchen 3 Kernparametern bestätigst oder widerlegst du eine Präeklampsie/Eklampsie innerhalb von 10 Minuten?",
+          "Welche gefährliche zerebrale Gefässerkrankung wird durch Schwangerschaft/Wochenbett massiv begünstigt und ahmt eine Eklampsie nach?",
+          "Warum darf eine intrazerebrale Stauungsblutung (Abb. 35.1) dich hier NICHT von einer therapeutischen Antikoagulation abhalten?"
+        ],
+        media: {
+          imagePath: "assets/fall35_cct.jpg",
+          caption: "Abb. 35.1: Nativ-CCT der Patientin – kortikale/subkortikale Stauungsblutung links hochparietal sowie hyperdenser Sinus sagittalis superior («Cord Sign»).",
+          alt: "Nativ-CCT mit links-parietaler Stauungsblutung und hyperdensem Sinus sagittalis superior",
+          fallbackSvgType: "cct_svt",
+          inspectionPrompts: [
+            "Identifiziere die hyperdense Parenchymläsion links hochparietal: Warum liegt sie parasagittal/kortikal-subkortikal (atypisch für hypertensive Massenblutung) und erklärt die fokalen Zuckungen rechts?",
+            "Achte ganz dorsal am Ende der Falx cerebri auf die dreieckige Hyperdensität im Sinus sagittalis superior («Dense Triangle / Cord Sign»)."
+          ]
+        },
+        sketchPrompt:
+          "Zeichne einen Koronarschnitt durch den Sinus sagittalis superior mit einmündenden Brückenvenen und zeige den Pathomechanismus: Thrombus -> venöser Rückstau -> Blut-Hirn-Schranken-Störung -> vasogenes/zytotoxisches Ödem -> hämorrhagischer Stauungsinfarkt.",
+        knowledgeUnits: [
+          {
+            id: "KU-35.1",
+            priority: "P1",
+            bloom: "L3",
+            title: "Abklärung der Verdachtsdiagnose Eklampsie",
+            content:
+              "Die Eklampsie ist definiert durch neu aufgetretene tonisch-klonische oder fokale Krampfanfälle im Rahmen einer <strong>Präeklampsie</strong> (ab 20. SSW bis Wochenbett). Bestätigung/Ausschluss durch: <strong>1. Wiederholte Blutdruckmessung</strong> (Hypertonie ≥ 140/90 mmHg), <strong>2. Urindiagnostik</strong> (Proteinurie ≥ 300 mg/24 h bzw. Protein/Kreatinin-Ratio), <strong>3. Präeklampsie-/HELLP-Labor</strong> (Thrombozyten, GOT/GPT, LDH, Haptoglobin, Kreatinin, Harnsäure, sFlt-1/PlGF-Quotient) sowie fetales Monitoring (CTG/Sonografie).",
+            redFlag: "Bis zum Beweis des Gegenteils gilt jeder neu aufgetretene Krampfanfall in der Spätschwangerschaft als Eklampsie -> parallel Magnesiumsulfat i.v. bereithalten!"
+          },
+          {
+            id: "KU-35.2",
+            priority: "P1",
+            bloom: "L4",
+            title: "Sinus- und Hirnvenenthrombose (SVT) als Eklampsie-Mimic",
+            content:
+              "Bei negativer Eklampsie-Diagnostik ist die <strong>Sinus- und Hirnvenenthrombose (SVT)</strong> die wichtigste Differenzialdiagnose! Schwangerschaft und Wochenbett sind wegen physiologischer Hyperkoagulabilität klassische Risikofaktoren. Leitsymptome: <strong>subakut zunehmende Kopfschmerzen</strong> (oft über Tage), <strong>fokale oder generalisierte Krampfanfälle</strong> (ca. 40 %!), <strong>fokale neurologische Defizite</strong> und <strong>Bewusstseinsstörung / Stauungspapille</strong>.",
+            redFlag: "D-Dimere schliessen bei isolierten Kopfschmerzen oder in der Schwangerschaft (physiologisch erhöht!) eine SVT NICHT sicher aus!"
+          },
+          {
+            id: "KU-35.3",
+            priority: "P1",
+            bloom: "L3",
+            title: "Nativ-CCT & venöse Gefässbildgebung bei SVT (Abb. 35.1)",
+            content:
+              "Abb. 35.1 (Nativ-CCT): <strong>hyperdense intraparenchymatöse Stauungsblutung links hochparietal</strong> (erklärt die fokalen Krampfanfälle der rechten Körperhälfte!) sowie hyperdenser Thrombus im dorsalen <strong>Sinus sagittalis superior («Dense Triangle» / «Cord Sign»)</strong>. Bestätigung durch <strong>venöse CT-Angiografie (CTV)</strong> («Empty Triangle Sign» / Füllungsdefekt) oder <strong>cMRT mit venöser MR-Angiografie (MRV) + T2*/SWI</strong>.",
+            redFlag: "Eine atypisch gelegene kortikal-subkortikale Blutung bei jungen Patienten oder Schwangeren ist bis zum Beweis des Gegenteils eine venöse Stauungsblutung bei SVT!"
+          },
+          {
+            id: "KU-35.4",
+            priority: "P1",
+            bloom: "L6",
+            title: "Akuttherapie der SVT trotz Stauungsblutung",
+            content:
+              "Therapie der Wahl ist die <strong>sofortige therapeutische Antikoagulation</strong> – in der Schwangerschaft bevorzugt mit <strong>niedermolekularem Heparin (NMH, z. B. Enoxaparin)</strong> oder unfraktioniertem Heparin (UFH, besonders bei unmittelbar bevorstehender Sectio wegen kurzer HWZ und Antagonisierbarkeit mit Protamin). <strong>Eine venöse Stauungsblutung (Abb. 35.1) ist KEINE Kontraindikation</strong>, sondern wird durch den Abfluss des venösen Rückstaus erst gestoppt! Dazu <strong>antikonvulsive Therapie</strong> (z. B. Levetiracetam – sicher in Schwangerschaft/Stillzeit) und interdisziplinäre Entbindungsplanung.",
+            redFlag: "Paradoxon für das Staatsexamen: Bei SVT MIT Stauungsblutung NICHT auf Antikoagulation verzichten – ohne Rekanalisation droht ein fataler hämorrhagischer Infarkt!"
+          },
+          {
+            id: "KU-35.5",
+            priority: "P2",
+            bloom: "L5",
+            title: "Postpartale Weiterbehandlung & Stillzeit",
+            content:
+              "Nach Entbindung Fortführung der therapeutischen Antikoagulation für <strong>mindestens 3–6 Monate</strong> (bei schwerer Thrombophilie länger). In der <strong>Stillzeit erlaubt:</strong> <strong>NMH (niedermolekulares Heparin)</strong> oder <strong>Warfarin / Phenprocoumon</strong> (VKA gehen kaum in die Muttermilch über; Vitamin-K-Prophylaxe beim Säugling sicherstellen). <strong>DOAKs (Rivaroxaban, Apixaban, Edoxaban, Dabigatran) sind in Schwangerschaft und Stillzeit KONTRAINDIZIERT!</strong>",
+            redFlag: "Nach Abschluss der Antikoagulation Thrombophilie-Screening (Faktor-V-Leiden, Prothrombin-Mutation, Antiphospholipid-Syndrom) erwägen und östrogenhaltige Kontrazeptiva lebenslang meiden!"
+          }
+        ],
+        gates: [
+          {
+            id: "G-35.1",
+            questionCode: "35.1",
+            bloom: "L3",
+            question: "Wie gehen Sie weiter vor, um die Verdachtsdiagnose Eklampsie zu bestätigen oder auszuschliessen?",
+            socraticHints: [
+              "Sokratische Frage 1: Welche zwei klinischen Kriterien definieren die zugrundeliegende Präeklampsie am Krankenbett?",
+              "Sokratische Frage 2: Welche Laborwerte brauchst du sofort, um ein HELLP-Syndrom bzw. eine Organbeteiligung zu erfassen?"
+            ],
+            kuRefs: ["KU-35.1"],
+            rubric: [
+              "Wiederholte Blutdruckmessung (Nachweis einer arteriellen Hypertonie ≥ 140/90 mmHg)",
+              "Urindiagnostik auf Proteinurie (Urinstix / Protein-Kreatinin-Ratio / Sammelurin)",
+              "Präeklampsie-/HELLP-Labor: Thrombozyten, Transaminasen (GOT/GPT), LDH, Haptoglobin, Kreatinin, Harnsäure (ggf. sFlt-1/PlGF) + fetales Monitoring (CTG)"
+            ],
+            modelAnswer:
+              "Zur Bestätigung einer Eklampsie müssen die Kriterien einer Präeklampsie geprüft werden:\n1. Wiederholte Blutdruckmessung (Hypertonie ≥ 140/90 mmHg).\n2. Urinuntersuchung auf relevante Proteinurie (Urinstatus, Protein-Kreatinin-Quotient oder 24-h-Sammelurin).\n3. Notfalllabor inkl. HELLP-Konstellation: Blutbild (Thrombozyten!), Transaminasen (GOT, GPT), Hämolyseparameter (LDH, Haptoglobin, Bilirubin), Kreatinin, Harnsäure und Gerinnung (sowie ggf. sFlt-1/PlGF-Quotient).\n4. Gynäkologisches Konsil mit CTG/Ultraschall zur Beurteilung des Feten.",
+            profDeepDive:
+              "Eine Eklampsie kann in bis zu 15–20 % der Fälle auch bei zunächst nur grenzwertigem Blutdruck auftreten – trotzdem sind unauffällige Präeklampsie-Parameter ein klares Signal, sofort nach Alternativen zu suchen."
+          },
+          {
+            id: "G-35.2",
+            questionCode: "35.2",
+            bloom: "L4",
+            question: "Alle Untersuchungen zur Eklampsie sind negativ. An welche wichtige Differenzialdiagnose müssen Sie jetzt unbedingt denken?",
+            socraticHints: [
+              "Sokratische Frage 1: Warum ist eine 29-Jährige in der 37. SSW besonders gefährdet für Thrombosen – auch im Gehirn?",
+              "Sokratische Frage 2: Wie passen die 4-tägigen drückenden Kopfschmerzen vor dem fokalen Krampfanfall in dieses Bild?"
+            ],
+            kuRefs: ["KU-35.2"],
+            rubric: [
+              "Sinus- und Hirnvenenthrombose (SVT) benannt",
+              "Begründung: Schwangerschaft als prothrombotischer Risikofaktor + subakuter Kopfschmerz + fokaler Krampfanfall/Somnolenz"
+            ],
+            modelAnswer:
+              "Man muss unbedingt an eine Sinus- und Hirnvenenthrombose (SVT) denken! Die Spätschwangerschaft (und das Wochenbett) stellt aufgrund der physiologischen Hyperkoagulabilität einen ausgeprägten Risikofaktor dar. Die Trias aus subakut über Tage zunehmenden Kopfschmerzen, fokalem Krampfanfall und Somnolenz bei unauffälligem Blutdruck ist hochtypisch.",
+            profDeepDive:
+              "Weitere wichtige DDs in der Spätschwangerschaft/Wochenbett: PRES (Posteriores reversibles Enzephalopathiesyndrom, meist aber hypertensiv), RCVS (reversibles zerebrales Vasokonstriktionssyndrom) und Hypophysenapoplex."
+          },
+          {
+            id: "G-35.3",
+            questionCode: "35.3",
+            bloom: "L3",
+            question: "Beschreiben Sie den Befund in Abb. 35.1, stellen Sie Ihre Verdachtsdiagnose und nennen Sie die Zusatzuntersuchung zur Sicherung!",
+            socraticHints: [
+              "Sokratische Frage 1: Was siehst du links hochparietal im Hirnparenchym (Dichte und Lokalisation) und was ganz hinten im Sinus sagittalis superior?",
+              "Sokratische Frage 2: Mit welcher Gefässdarstellung (CT oder MRT) beweist du den Füllungsdefekt im Sinus?"
+            ],
+            kuRefs: ["KU-35.3"],
+            rubric: [
+              "Nativ-CCT-Befund: hyperdense intraparenchymatöse Stauungsblutung links hochparietal (korreliert mit fokalen Zuckungen rechts) + hyperdenser Sinus sagittalis superior («Cord Sign» / «Dense Triangle Sign»)",
+              "Verdachtsdiagnose: Sinus- und Hirnvenenthrombose (SVT) mit hämorrhagischer Stauungsblutung",
+              "Bestätigung: CT-Angiografie mit venöser Phase (CTV, «Empty Triangle Sign») oder cMRT mit venöser MR-Angiografie (MRV)"
+            ],
+            modelAnswer:
+              "Befund Abb. 35.1 (Nativ-CCT): Man erkennt eine umschriebene, hyperdense intraparenchymatöse Blutung (hämorrhagische Stauungsblutung) links hochparietal (erklärt die kontralateralen fokalen Krampfanfälle der rechten Gesichtshälfte und des rechten Arms) sowie eine streifig-dreieckige Hyperdensität dorsal im Sinus sagittalis superior («Cord Sign» bzw. «Dense Triangle Sign» als direktes Thrombuszeichen).\nVerdachtsdiagnose: Sinus- und Hirnvenenthrombose (SVT) des Sinus sagittalis superior mit links-parietaler Stauungsblutung.\nBestätigung: Venöse CT-Angiografie (CTV – Nachweis des «Empty Triangle Sign») oder kraniales MRT mit venöser MR-Angiografie (MRV) und blutungssensitiven Sequenzen (T2*/SWI).",
+            profDeepDive:
+              "Strahlenbelastung eines Kopf-CTs für den Feten: Bei abgedecktem Abdomen extrem gering (< 0,01 mGy) und im vitalen Notfall absolut vertretbar."
+          },
+          {
+            id: "G-35.4",
+            questionCode: "35.4",
+            bloom: "L6",
+            question: "Die Zusatzuntersuchung bestätigt die SVT mit Stauungsblutung. Wie gehen Sie therapeutisch vor?",
+            socraticHints: [
+              "Sokratische Frage 1: Darfst du trotz der sichtbaren Blutung im CCT antikoagulieren – und warum?",
+              "Sokratische Frage 2: Welches Antikoagulans wählst du in der 37. SSW kurz vor der Geburt, und wie schützt du die Patientin vor weiteren Anfällen?"
+            ],
+            kuRefs: ["KU-35.4"],
+            rubric: [
+              "Sofortige therapeutische Antikoagulation trotz intraparenchymatöser Stauungsblutung!",
+              "Wahl in der Schwangerschaft / präpartal: niedermolekulares Heparin (NMH) oder unfraktioniertes Heparin (UFH i.v., gut steuerbar/antagonisierbar vor Sectio)",
+              "Antikonvulsive Therapie (z. B. Levetiracetam) wegen symptomatischem Krampfanfall + interdisziplinäre Geburtsplanung (Sectio)"
+            ],
+            modelAnswer:
+              "1. Sofortige therapeutische Antikoagulation! Entscheidend: Die intraparenchymatöse Stauungsblutung ist KEINE Kontraindikation, da sie durch den venösen Abflussstau entsteht und nur durch Rekanalisation gestoppt wird. In der Schwangerschaft erfolgt die Gabe mit niedermolekularem Heparin (NMH) oder – bei unmittelbar geplanter Sectio caesarea – mit unfraktioniertem Heparin (UFH i.v., kurze Halbwertszeit, mit Protamin antagonisierbar).\n2. Antikonvulsive Therapie bei symptomatischem Krampfanfall (z. B. Levetiracetam i.v./p.o., gute Verträglichkeit in Schwangerschaft und Stillzeit).\n3. Engmaschige neurologisch-intensivmedizinische Überwachung und interdisziplinäre Entbindung (Sectio caesarea).",
+            profDeepDive:
+              "Plazentagängigkeit: Weder UFH noch NMH passieren die Plazenta – für das ungeborene Kind besteht daher kein direktes Blutungsrisiko durch das Heparin."
+          },
+          {
+            id: "G-35.5",
+            questionCode: "35.5",
+            bloom: "L5",
+            question: "Nach Sectio caesarea möchte die Patientin gern stillen. Was empfehlen Sie zur Weiterbehandlung?",
+            socraticHints: [
+              "Sokratische Frage 1: Wie lange muss die Antikoagulation nach einer schwangerschaftsassoziierten SVT fortgeführt werden?",
+              "Sokratische Frage 2: Welche Antikoagulanzien sind in der Stillzeit sicher erlaubt – und welche moderne Substanzklasse ist streng kontraindiziert?"
+            ],
+            kuRefs: ["KU-35.5"],
+            rubric: [
+              "Fortführung der therapeutischen Antikoagulation für mindestens 3–6 Monate postpartal",
+              "Stillkompatible Optionen benannt: niedermolekulares Heparin (NMH) oder Vitamin-K-Antagonisten (Warfarin/Phenprocoumon)",
+              "DOAKs (Rivaroxaban, Apixaban, Edoxaban, Dabigatran) als streng kontraindiziert in der Stillzeit benannt",
+              "Antikonvulsivum (z. B. Levetiracetam) stillkompatibel fortführen + später Thrombophilie-Abklärung & Verzicht auf Östrogene"
+            ],
+            modelAnswer:
+              "1. Stillen ist ausdrücklich möglich und empfehlenswert!\n2. Antikoagulation für mindestens 3–6 Monate fortführen: In der Stillzeit sind niedermolekulare Heparine (NMH, z. B. Enoxaparin) oder alternativ Vitamin-K-Antagonisten (Warfarin/Phenprocoumon, gehen kaum in die Muttermilch über; Vitamin-K-Prophylaxe des Neugeborenen beachten) sicher zugelassen. DOAKs sind in der Stillzeit kontraindiziert!\n3. Antikonvulsive Therapie (z. B. Levetiracetam) bei symptomatischem Anfall zunächst fortführen (stillverträglich; Kind auf Müdigkeit beobachten).\n4. Im Verlauf (nach Absetzen der Antikoagulation) Thrombophilie-Screening erwägen und dauerhaft auf östrogenhaltige Kontrazeptiva verzichten.",
+            profDeepDive:
+              "Bei einer künftigen weiteren Schwangerschaft besteht ein erhöhtes Rezidivrisiko -> hier ist eine prophylaktische NMH-Gabe während Schwangerschaft und Wochenbett indiziert."
+          }
+        ]
+      }
 ];
