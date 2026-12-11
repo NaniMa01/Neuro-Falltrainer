@@ -9,7 +9,7 @@
 <body>
   <div class="app-shell">
     <!-- ============================================================
-         SIDEBAR: ORDNER-NAVIGATOR, FALL-LISTE & EXPORT/IMPORT
+         SIDEBAR: ORDNER-NAVIGATOR, FALL-LISTE & VERWALTUNG
          ============================================================ -->
     <aside class="sidebar">
       <div class="sidebar-header">
@@ -23,11 +23,13 @@
         <div class="sidebar-section-header">
           <span>Fall-Ordner</span>
           <div class="btn-group">
+            <button id="btn-new-folder" class="btn btn-primary btn-sm" title="Neuen Ordner erstellen">+ Ordner</button>
             <button id="btn-import-folder" class="btn btn-ghost btn-sm" title="Neuen Ordner als JSON importieren">+ JSON</button>
             <button id="btn-export-folder" class="btn btn-ghost btn-sm" title="Aktiven Ordner als JSON exportieren">Export</button>
           </div>
           <input type="file" id="import-file-input" accept=".json,application/json" class="hidden" />
         </div>
+        <p class="muted small" style="font-size:0.74rem;">Tipp: Ziehe Fälle direkt auf einen Ordner oder sortiere sie per Drag &amp; Drop.</p>
         <div id="folder-list"></div>
       </section>
 
@@ -42,7 +44,7 @@
 
       <!-- Einstellungen -->
       <div class="sidebar-footer">
-        <button id="btn-settings" class="btn btn-secondary">⚙ KI-Professor & Datum</button>
+        <button id="btn-settings" class="btn btn-secondary">⚙ KI-Professor, Datum &amp; Backup</button>
       </div>
     </aside>
 
@@ -50,7 +52,6 @@
          HAUPTBEREICH: DASHBOARD, TABS & PHASEN
          ============================================================ -->
     <main class="main-area">
-      <!-- Topbar & KPI-Dashboard -->
       <header class="topbar">
         <div>
           <span id="active-folder-code" class="badge badge-accent">NEURO-01</span>
@@ -78,17 +79,14 @@
         </div>
       </header>
 
-      <!-- Hauptnavigation (4 Tabs) -->
       <nav class="main-tabs" aria-label="Hauptnavigation">
         <button class="tab-btn active" data-tab="case-trainer">1. Fall-Lernpfad (4 Phasen)</button>
-        <button class="tab-btn" data-tab="retention">2. Retention & Trainings-Engines</button>
+        <button class="tab-btn" data-tab="retention">2. Retention &amp; Trainings-Engines</button>
         <button class="tab-btn" data-tab="quarantine">3. Schwachstellen-Quarantäne</button>
-        <button class="tab-btn" data-tab="audit">4. 100%-Inventar & Audit</button>
+        <button class="tab-btn" data-tab="audit">4. 100%-Inventar &amp; Audit</button>
       </nav>
 
-      <!-- ============================================================
-           TAB 1: FALL-LERNPFAD (4 PHASEN)
-           ============================================================ -->
+      <!-- TAB 1: FALL-LERNPFAD -->
       <section id="tab-case-trainer" class="tab-panel active">
         <div class="case-header">
           <div class="case-meta-row">
@@ -100,26 +98,22 @@
           <p id="case-source" class="muted small"></p>
         </div>
 
-        <!-- 4-Phasen-Stepper -->
         <div id="phase-stepper" class="phase-stepper">
-          <button class="step-btn active" data-phase="1">Phase 1 · Priming & Vignette</button>
-          <button class="step-btn" data-phase="2">Phase 2 · Befund, Skizze & KUs</button>
+          <button class="step-btn active" data-phase="1">Phase 1 · Priming &amp; Vignette</button>
+          <button class="step-btn" data-phase="2">Phase 2 · Befund, Skizze &amp; KUs</button>
           <button class="step-btn" data-phase="3">Phase 3 · Sokratische Gates</button>
           <button class="step-btn" data-phase="4">Phase 4 · Konsolidierung</button>
         </div>
 
-        <!-- Dynamischer Phasen-Inhalt -->
         <div id="phase-content"></div>
       </section>
 
-      <!-- ============================================================
-           TAB 2: RETENTION-MATRIX & TRAININGS-ENGINES
-           ============================================================ -->
+      <!-- TAB 2: RETENTION & ENGINES -->
       <section id="tab-retention" class="tab-panel">
         <div class="card">
           <div class="panel-header-row">
             <div>
-              <h3>Spaced-Repetition & Aktive Trainings-Engines</h3>
+              <h3>Spaced-Repetition &amp; Aktive Trainings-Engines</h3>
               <p class="muted small">Trainiere gezielt L4-Kontraste, L5/L6-Red-Flag-Fehler und Zahlen-Cutoffs unter Zeitdruck.</p>
             </div>
             <div class="btn-group">
@@ -133,9 +127,7 @@
         <div id="engine-content"></div>
       </section>
 
-      <!-- ============================================================
-           TAB 3: SCHWACHSTELLEN-QUARANTAENE
-           ============================================================ -->
+      <!-- TAB 3: QUARANTAENE -->
       <section id="tab-quarantine" class="tab-panel">
         <div class="card">
           <div class="panel-header-row">
@@ -154,12 +146,10 @@
         <div id="quarantine-list"></div>
       </section>
 
-      <!-- ============================================================
-           TAB 4: 100%-INVENTAR & SCHNELL-AUDIT
-           ============================================================ -->
+      <!-- TAB 4: 100%-INVENTAR & AUDIT -->
       <section id="tab-audit" class="tab-panel">
         <div class="card">
-          <h3 style="margin-bottom:10px;">100%-Wissens-Inventar & Schnell-Audit</h3>
+          <h3 style="margin-bottom:10px;">100%-Wissens-Inventar &amp; Schnell-Audit</h3>
           <div class="filter-bar">
             <select id="filter-case" aria-label="Nach Fall filtern">
               <option value="ALL">Alle Fälle</option>
@@ -189,12 +179,32 @@
   </div>
 
   <!-- ============================================================
-       MODAL: EINSTELLUNGEN (PRUEFUNGSDATUM, KI-KEY, RESET)
+       MODAL 1: ORDNER & FAELLE VERWALTEN (ERSTELLEN / UMBENENNEN / VERSCHIEBEN)
+       ============================================================ -->
+  <div id="manage-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="manage-modal-title">
+    <div class="modal-card">
+      <div class="panel-header-row">
+        <h3 id="manage-modal-title">Verwalten</h3>
+        <button id="btn-close-manage-modal" class="btn btn-ghost btn-sm">Schliessen</button>
+      </div>
+
+      <div id="manage-modal-body" style="display:flex;flex-direction:column;gap:12px;"></div>
+
+      <div class="divider"></div>
+      <div class="panel-header-row" style="justify-content:flex-end;">
+        <button id="btn-cancel-manage-modal" class="btn btn-ghost">Abbrechen</button>
+        <button id="btn-save-manage-modal" class="btn btn-primary">Speichern</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODAL 2: EINSTELLUNGEN, KI-PROFESSOR & WORKSPACE-BACKUP
        ============================================================ -->
   <div id="settings-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-card">
       <div class="panel-header-row">
-        <h3 id="modal-title">Einstellungen & KI-Professor</h3>
+        <h3 id="modal-title">Einstellungen &amp; Backup</h3>
         <button id="btn-close-modal" class="btn btn-ghost btn-sm">Schliessen</button>
       </div>
 
@@ -206,19 +216,35 @@
       <div class="form-group">
         <label for="input-api-key" class="small muted">Optionaler Gemini API-Key (bleibt lokal im Browser)</label>
         <input type="password" id="input-api-key" placeholder="AIza..." autocomplete="off" />
-        <span class="muted small">Nur nötig für die Live-Button-Funktion «🤖 KI-Professor-Prüfung» in Phase 3.</span>
+        <span class="muted small">Nur nötig für den Button «🤖 KI-Professor-Prüfung» in Phase 3.</span>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="form-group">
+        <span class="small muted">Komplettes Workspace-Backup (alle Ordner, Änderungen &amp; Lernstände)</span>
+        <div class="btn-group">
+          <button id="btn-export-workspace" class="btn btn-secondary btn-sm">Backup exportieren (.json)</button>
+          <button id="btn-import-workspace" class="btn btn-secondary btn-sm">Backup wiederherstellen</button>
+          <input type="file" id="import-workspace-input" accept=".json,application/json" class="hidden" />
+        </div>
       </div>
 
       <div class="divider"></div>
 
       <div class="panel-header-row">
-        <button id="btn-reset-progress" class="btn btn-danger btn-sm">Fortschritt im Ordner zurücksetzen</button>
+        <div class="btn-group">
+          <button id="btn-reset-progress" class="btn btn-danger btn-sm">Ordner-Fortschritt leeren</button>
+          <button id="btn-factory-reset" class="btn btn-ghost btn-sm" title="Alle Ordner auf data.js zurücksetzen">Standard wiederherstellen</button>
+        </div>
         <button id="btn-save-settings" class="btn btn-primary">Speichern</button>
       </div>
     </div>
   </div>
 
-  <!-- Reihenfolge wichtig: zuerst data.js, dann app.js -->
+  <!-- Toast-Benachrichtigung -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
   <script src="data.js"></script>
   <script src="app.js"></script>
 </body>
