@@ -925,3 +925,90 @@ select:focus {
     grid-template-columns: 1fr;
   }
 }
+
+/* ============================================================
+   ORDNER- & FALL-VERWALTUNG, DRAG & DROP & TOAST
+   ============================================================ */
+.folder-item,
+.case-item {
+  position: relative;
+  user-select: none;
+}
+
+.item-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.icon-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  border-radius: 5px;
+  padding: 2px 5px;
+  font-size: 0.78rem;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.icon-btn:hover {
+  background: var(--bg-elevated);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.icon-btn.danger:hover {
+  background: var(--red-soft);
+  border-color: rgba(239, 68, 68, 0.5);
+  color: #fca5a5;
+}
+
+.drag-handle {
+  color: var(--text-muted);
+  cursor: grab;
+  margin-right: 4px;
+  font-size: 0.85rem;
+}
+
+.case-item.dragging {
+  opacity: 0.45;
+  border-style: dashed;
+  border-color: var(--accent);
+}
+
+.folder-item.drag-over {
+  border-color: var(--green) !important;
+  background: rgba(34, 197, 94, 0.18) !important;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.35);
+}
+
+.case-item.drag-over-case {
+  border-top: 3px solid var(--accent);
+  background: var(--accent-soft);
+}
+
+.empty-state {
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+  padding: 24px 20px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.toast {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  background: var(--surface-2);
+  border: 1px solid var(--accent);
+  color: #f8fafc;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+  font-size: 0.88rem;
+  font-weight: 600;
+  z-index: 2000;
+}
